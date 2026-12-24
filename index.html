@@ -102,28 +102,17 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:co
 @media (max-width:760px){.nav ul{display:none}}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(48px,7vw,88px)}
-.hero-copy{min-width:0}
-.hero-photo{display:block;margin:0;text-decoration:none;min-width:0}
-.hero-photo .frame{display:block;position:relative;padding:12px;border:1px solid var(--line)}
-.hero-photo .frame::before,.hero-photo .frame::after{content:"";position:absolute;width:20px;height:20px;border-color:var(--accent);border-style:solid;pointer-events:none}
-.hero-photo .frame::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
-.hero-photo .frame::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
-.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover}
-.hero-photo .caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px;font-size:13px;color:var(--muted)}
-.hero-photo .caption b{font-weight:500;color:var(--accent)}
-.hero-photo:hover .caption b{text-decoration:underline;text-underline-offset:4px}
+.hero{padding-block:clamp(56px,10vw,120px) clamp(48px,8vw,96px)}
 .hero .mono{color:var(--accent)}
-.hero h1{font-size:clamp(44px,5.3vw,66px);font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.hero h1{font-size:clamp(44px,9vw,104px);font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
 .dim{position:relative;margin-top:28px;max-width:640px;height:22px}
 .dim::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ink)}
 .dim i{position:absolute;top:0;bottom:0;border-left:1px solid var(--ink)}
 .dim i:last-child{right:0}
 .dim span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 14px;font-family:var(--f-display);font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
-.hero p.lead{margin-top:28px;font-size:17px;line-height:1.95;max-width:29em;color:var(--muted)}
-.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
-.hero .phone{font-size:14px;color:var(--muted);text-underline-offset:5px}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px}.hero h1{font-size:clamp(44px,8vw,66px)}.hero-photo img{aspect-ratio:4/3}.hero p.lead{max-width:36em}}
+.hero p.lead{margin-top:28px;font-size:clamp(17px,2.2vw,20px);max-width:36em;color:var(--muted)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 
 /* Sections */
 section{padding-block:clamp(64px,9vw,112px)}
@@ -303,20 +292,14 @@ a,button{touch-action:manipulation}
 
 <main id="top" tabindex="-1">
   <div class="wrap hero">
-    <div class="hero-copy">
-      <div class="mono">아파트 리모델링</div>
-      <h1>채움디자인</h1>
-      <div class="dim"><i></i><span>비움부터 채움까지</span><i></i></div>
-      <p class="lead">우리 집처럼 인테리어합니다. 보이지 않는 공정까지 대표가 직접 현장을 챙기고, 견적은 항목별로 모두 열어 보여드립니다.</p>
-      <div class="ctas">
-        <a class="btn btn-gold" href="#estimate">온라인 견적 받아보기 →</a>
-        <a class="phone" href="tel:01075075681">전화 상담 010-7507-5681</a>
-      </div>
+    <div class="mono">아파트 리모델링</div>
+    <h1><em>채움</em>디자인</h1>
+    <div class="dim"><i></i><span>비움부터 채움까지</span><i></i></div>
+    <p class="lead">우리 집처럼 짓습니다. 보이지 않는 공정까지 대표가 직접 현장을 챙기고, 견적은 항목별로 모두 열어 보여드립니다.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#estimate">온라인 견적 받아보기 →</a>
+      <a class="btn btn-line" href="tel:01075075681">전화 상담 010-7507-5681</a>
     </div>
-    <a class="hero-photo" href="#portfolio03" data-open="portfolio03" aria-label="메이플타운 시공사례 사진 보기">
-      <span class="frame"><img src="images/portfolio-03/05.jpg" alt="밝은 주방 가구와 우드 식탁이 어우러진 채움디자인 시공 공간" width="1600" height="1200" fetchpriority="high" decoding="async"></span>
-      <span class="caption"><span>채움디자인의 실제 시공 공간</span><b>사진 보기 →</b></span>
-    </a>
   </div>
 
   <section class="story" id="story">
