@@ -281,6 +281,38 @@ a,button{touch-action:manipulation}
 .photo-gallery .photo-open{position:relative;inset:auto;height:auto}
 .photo-gallery img{display:block;width:100%;height:auto}
 @media(max-width:760px){.photo-gallery{gap:32px}.gallery-pair{grid-template-columns:1fr;gap:20px}}
+
+/* 공간별 미리보기와 선택한 공간의 전후 사진 */
+.space-enabled .d-back{white-space:nowrap;flex-shrink:0;min-height:44px}
+.space-enabled .d-title{flex:1;min-width:0;text-align:center}
+.space-enabled .d-x{flex-shrink:0;min-width:44px;min-height:44px}
+.space-heading{margin-bottom:32px}
+.space-heading h2{font-size:clamp(26px,3.4vw,36px);font-weight:600}
+.space-heading p{margin-top:12px;color:var(--muted);font-size:15px}
+.space-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.space-card{display:block;min-width:0;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+.space-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--paper)}
+.space-card strong{display:block;font-family:var(--f-display);font-size:21px;font-weight:600;margin-top:14px}
+.space-card span{display:block;margin-top:6px;font-size:13px;color:var(--accent)}
+.space-card:hover{border-color:var(--accent)}
+.space-card:hover span{text-decoration:underline;text-underline-offset:4px}
+.space-enabled .proj-head,.space-enabled .pair-body{display:none}
+.space-enabled .room-source{display:block}
+.space-enabled .room-source[hidden],.space-enabled .space-grid[hidden],.space-enabled .space-nav[hidden]{display:none}
+.space-enabled .room-source>.pair,.space-enabled .room-source>.gallery-pair{display:none}
+.space-enabled .room-source>.room-active{display:block}
+.space-enabled .room-source>.gallery-pair.room-active{display:grid}
+.space-enabled .ba{gap:24px;align-items:start}
+.space-enabled .ba figure{aspect-ratio:auto}
+.space-enabled .room-source .photo-open{position:relative;inset:auto;height:auto}
+.space-enabled .room-source img{position:static;display:block;width:100%;height:auto;max-height:min(58dvh,620px);object-fit:contain;background:var(--paper)}
+.space-enabled .ba figcaption{font-family:var(--f-body);font-size:13px;letter-spacing:0;padding:6px 12px}
+.space-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.space-nav a,.space-nav button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:10px 14px;color:var(--ink);border:1px solid var(--line);background:transparent;text-decoration:none;cursor:pointer}
+.space-nav a:hover,.space-nav button:hover{border-color:var(--accent)}
+.space-nav a[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.space-position{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+@media(max-width:760px){.space-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.space-card strong{font-size:18px}.space-card span{font-size:12px}.space-enabled .ba{grid-template-columns:1fr;gap:24px}.space-enabled .room-source img{height:auto;max-height:66dvh}.space-nav{gap:10px}.space-nav a,.space-nav button{padding:10px;font-size:13px}.space-position{width:100%;text-align:center;order:1}}
 </style>
 </head>
 <body>
@@ -625,24 +657,101 @@ a,button{touch-action:manipulation}
 
 <script>
 (function(){
-  var ids=['p32','p28','portfolio03'],opened=false,last=null;
+  var ids=['p32','p28','portfolio03'],last=null,models={},previous=null;
   var viewer=document.querySelector('.photo-view');
   var backgrounds=document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link');
   var channel=new URLSearchParams(location.search).get('ref');
   if(['kakao','soomgo','naver','sms'].indexOf(channel)>-1){
     document.querySelectorAll('a[href*="/calculator/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('ref',channel);a.href=u.href});
   }
-  function cur(){var h=location.hash.slice(1);return ids.indexOf(h)>-1?h:null}
+  // 기존 사진의 전후 묶음을 유지하며 공간 목록과 선택 상태를 관리한다.
+  ids.forEach(function(id){
+    var detail=document.getElementById(id),body=detail.querySelector('.d-body');
+    var source=body.querySelector('.pairs');
+    if(!source){
+      source=document.createElement('div');source.className='photo-gallery';
+      var groups=Array.from(body.querySelectorAll('.gallery-pair'));
+      body.insertBefore(source,groups[0]);groups.forEach(function(group){source.append(group)});
+      body.classList.remove('photo-gallery');
+    }
+    var names=['현관문','현관 중문','현관 수납','복도','주방','거실','침실','화장대·붙박이장','욕실 · 욕조 공간','욕실 · 샤워 공간','작은방'];
+    var rooms=Array.from(source.children).map(function(item,i){
+      var title=item.querySelector('h4');
+      var image=item.querySelector('.af img')||item.querySelector('.gallery-phase:last-child img');
+      return {item:item,name:title?title.textContent:names[i],image:image};
+    });
+    var heading=document.createElement('div');heading.className='space-heading';
+    var title=document.createElement('h2');title.id=id+'-space-title';title.tabIndex=-1;
+    var hint=document.createElement('p');heading.append(title,hint);
+    var grid=document.createElement('div');grid.className='space-grid';grid.setAttribute('aria-label','공간별 시공사진');
+    rooms.forEach(function(room,i){
+      var link=document.createElement('a');link.className='space-card';link.href='#'+id+'/room-'+(i+1);link.dataset.spaceLink='';
+      var thumb=room.image.cloneNode();thumb.alt='';thumb.loading='lazy';
+      var label=document.createElement('strong');label.textContent=room.name;
+      var action=document.createElement('span');action.textContent='전·후 사진 보기';
+      link.append(thumb,label,action);grid.append(link);
+    });
+    var nav=document.createElement('nav');nav.className='space-nav';nav.setAttribute('aria-label','공간 사진 이동');
+    nav.innerHTML='<a data-space-step="-1">← 이전 공간</a><button type="button" data-space-overview>공간 목록</button><span class="space-position"></span><a data-space-step="1">다음 공간 →</a>';
+    body.insertBefore(heading,source);body.insertBefore(grid,source);source.after(nav);
+    source.classList.add('room-source');detail.classList.add('space-enabled');detail.setAttribute('aria-labelledby',title.id);
+    models[id]={detail:detail,source:source,rooms:rooms,heading:title,hint:hint,grid:grid,nav:nav,scroll:0,selected:null};
+  });
+  function cur(){var h=location.hash.slice(1).split('/')[0];return ids.indexOf(h)>-1?h:null}
+  function roomIndex(id){
+    var match=location.hash.match(/\/room-([1-9]\d*)$/),i=match?Number(match[1])-1:-1;
+    return i>=0&&i<models[id].rooms.length?i:-1;
+  }
   function sync(){
-    var id=cur();
+    var id=cur(),old=previous?models[previous]:null;
+    if(old&&old.selected===null)old.scroll=old.detail.scrollTop;
     ids.forEach(function(x){document.getElementById(x).hidden=(x!==id)});
     document.body.classList.toggle('lock',!!id);
     backgrounds.forEach(function(el){el.inert=!!id});
     if(viewer.open)viewer.close();
-    if(id){var d=document.getElementById(id);d.scrollTop=0;var b=d.querySelector('.d-back');b&&b.focus({preventScroll:true});}
-    else if(last){last.focus({preventScroll:true});}
+    if(id){
+      var m=models[id],index=roomIndex(id),selected=index>=0,oldIndex=m.selected;
+      m.selected=selected?index:null;
+      m.source.hidden=!selected;m.grid.hidden=selected;m.nav.hidden=!selected;
+      m.rooms.forEach(function(room,i){room.item.classList.toggle('room-active',selected&&i===index)});
+      m.heading.textContent=selected?m.rooms[index].name:m.detail.getAttribute('aria-label');
+      m.hint.textContent=selected?'시공 전과 후를 비교해보세요.':'보고 싶은 공간을 선택하면 시공 전·후 사진을 볼 수 있습니다.';
+      m.detail.querySelector('.d-back').textContent=selected?'← 공간 목록':'← 시공사례 목록';
+      m.nav.querySelector('.space-position').textContent=selected?(index+1)+' / '+m.rooms.length:'';
+      m.nav.querySelectorAll('[data-space-step]').forEach(function(a){
+        var next=index+Number(a.dataset.spaceStep),valid=next>=0&&next<m.rooms.length;
+        a.setAttribute('aria-disabled',String(!valid));
+        if(valid){a.href='#'+id+'/room-'+(next+1);a.removeAttribute('tabindex')}
+        else{a.removeAttribute('href');a.tabIndex=-1}
+      });
+      m.detail.scrollTop=selected?0:m.scroll;
+      if(selected)m.heading.focus({preventScroll:true});
+      else if(previous===id&&oldIndex!==null)m.grid.children[oldIndex].focus({preventScroll:true});
+      else m.detail.querySelector('.d-back').focus({preventScroll:true});
+    }
+    else if(last)last.focus({preventScroll:true});
+    previous=id;
+  }
+  function overview(){
+    var id=cur();
+    if(history.state&&history.state.chaeumRoom){history.back()}
+    else{history.replaceState(null,'',location.pathname+location.search+'#'+id);sync()}
   }
   document.addEventListener('click',function(e){
+    var step=e.target.closest('[data-space-step]');
+    if(step){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();if(step.getAttribute('aria-disabled')==='true')return;
+      history.replaceState(history.state,'',step.getAttribute('href'));sync();return;
+    }
+    if(e.target.closest('[data-space-overview]')||(e.target.closest('.d-back')&&cur()&&roomIndex(cur())>=0)){
+      e.preventDefault();overview();return;
+    }
+    var space=e.target.closest('[data-space-link]');
+    if(space){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();history.pushState({chaeumRoom:true,chaeumPortfolio:!!(history.state&&history.state.chaeumPortfolio)},'',space.getAttribute('href'));sync();return;
+    }
     var photo=e.target.closest('.photo-open');
     if(photo){
       var img=photo.querySelector('img'),large=viewer.querySelector('img');
@@ -651,21 +760,21 @@ a,button{touch-action:manipulation}
       viewer.showModal();return;
     }
     if(e.target.closest('[data-estimate]')){
-      e.preventDefault();opened=false;history.replaceState(null,'',location.pathname+location.search+'#estimate');sync();
+      e.preventDefault();history.replaceState(null,'',location.pathname+location.search+'#estimate');sync();
       var estimate=document.getElementById('estimate');estimate.scrollIntoView();estimate.querySelector('a').focus({preventScroll:true});return;
     }
     var o=e.target.closest('[data-open]');
-    if(o){e.preventDefault();last=o;opened=true;location.hash=o.getAttribute('data-open');return}
+    if(o){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();last=o;models[o.getAttribute('data-open')].scroll=0;history.pushState({chaeumPortfolio:true},'','#'+o.getAttribute('data-open'));sync();return}
     if(e.target.closest('[data-close]')){e.preventDefault();close()}
   });
   function close(){
-    if(opened){opened=false;history.back()}
+    if(history.state&&history.state.chaeumPortfolio){history.go(history.state.chaeumRoom?-2:-1)}
     else{history.replaceState(null,'',location.pathname+location.search);sync()}
   }
   document.addEventListener('keydown',function(e){
     if(viewer.open)return;
     var id=cur();if(!id)return;
-    if(e.key==='Escape'){e.preventDefault();close()}
+    if(e.key==='Escape'){e.preventDefault();if(roomIndex(id)>=0)overview();else close()}
     if(e.key==='Tab'){
       var controls=Array.from(document.getElementById(id).querySelectorAll('a[href],button')).filter(function(el){return el.getClientRects().length});
       var first=controls[0],end=controls[controls.length-1];
