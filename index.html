@@ -218,7 +218,8 @@ body.lock{overflow:hidden}
 .est h2{font-size:clamp(28px,4vw,42px);font-weight:600}
 .est p{color:var(--muted);margin-top:16px;max-width:30em}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.opt{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--bg);border:1px solid var(--line);min-width:0}
+.opt{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--bg);border:1px solid var(--line);min-width:0;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.opt:hover{border-color:var(--accent)}
 .opt-top{display:flex;flex-direction:column;gap:2px}
 .opt-top b{font-family:var(--f-display);font-size:20px;font-weight:600}
 .opt-top .mono{font-size:11px;color:var(--accent);letter-spacing:.06em;text-transform:none}
@@ -393,17 +394,17 @@ a,button{touch-action:manipulation}
         <h2 style="margin-top:12px">우리 집 공사비,<br>미리 확인해 보세요</h2>
         <p>대략적인 금액만 궁금하면 표준 견적으로, 자재까지 하나하나 정해보고 싶다면 상세 견적으로 시작하세요. 두 방식 모두 같은 기준으로 계산됩니다.</p>
         <div class="opts">
-          <div class="opt">
+          <a class="opt" href="https://chaeum-89.github.io/chaeum-89/calculator/?mode=simple" target="_blank" rel="noopener">
             <div class="opt-top"><b>표준 견적 산정</b><span class="mono">12개 항목</span></div>
             <p>주요 공사 항목과 자재 등급(실속형·표준형·프리미엄)을 골라 전체 공사비를 빠르게 확인합니다.</p>
-          </div>
-          <div class="opt">
+          </a>
+          <a class="opt" href="https://chaeum-89.github.io/chaeum-89/calculator/?mode=detail" target="_blank" rel="noopener">
             <div class="opt-top"><b>상세 견적 산정</b><span class="mono">28개 항목</span></div>
             <p>바닥재·벽지·욕실·주방·수전 등 제품과 브랜드를 항목별로 직접 골라 구체적인 예산을 세웁니다.</p>
-          </div>
+          </a>
         </div>
         <a class="btn btn-gold" href="https://chaeum-89.github.io/chaeum-89/calculator/" target="_blank" rel="noopener">견적 계산기 시작하기 →</a>
-        <p class="hint">계산기 첫 화면에서 표준 견적과 상세 견적 중 원하는 방식을 고를 수 있어요.</p>
+        <p class="hint">위 카드에서 원하는 견적 방식을 선택해 바로 시작할 수 있어요.</p>
       </div>
       <div class="receipt" aria-label="상세 견적 산정 결과 예시">
         <div class="r-h"><span>상세 견적 예시 · 32평</span><span>만원</span></div>

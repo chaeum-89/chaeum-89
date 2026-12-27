@@ -1362,6 +1362,12 @@
     flowIndex=0; render();
   }
 
+  // 홈페이지에서 선택한 견적 방식은 선택 화면을 거치지 않고 시작한다.
+  const initialMode = new URLSearchParams(window.location.search).get('mode');
+  if(initialMode === 'simple' || initialMode === 'detail'){
+    applyMode(initialMode);
+    flowIndex = 1;
+  }
   render();
 })();
 </script>
