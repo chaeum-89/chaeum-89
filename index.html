@@ -288,7 +288,7 @@ a,button{touch-action:manipulation}
       <li><a href="#process">진행 과정</a></li>
       <li><a href="#contact">연락처</a></li>
     </ul>
-    <a class="btn btn-gold" href="#estimate">온라인 견적</a>
+    <a class="btn btn-gold" href="https://chaeum-89.github.io/chaeum-89/calculator/" target="_blank" rel="noopener">온라인 견적</a>
   </div>
 </header>
 
@@ -299,7 +299,7 @@ a,button{touch-action:manipulation}
     <div class="dim"><i></i><span>비움부터 채움까지</span><i></i></div>
     <p class="lead">우리 집처럼 짓습니다. 보이지 않는 공정까지 대표가 직접 현장을 챙기고, 견적은 항목별로 모두 열어 보여드립니다.</p>
     <div class="ctas">
-      <a class="btn btn-gold" href="#estimate">온라인 견적 계산 →</a>
+      <a class="btn btn-gold" href="https://chaeum-89.github.io/chaeum-89/calculator/" target="_blank" rel="noopener">온라인 견적 계산 →</a>
       <a class="btn btn-line" href="tel:01075075681">전화 상담 010-7507-5681</a>
     </div>
   </div>
@@ -501,7 +501,7 @@ a,button{touch-action:manipulation}
         </article>
         </div>
       <div class="d-end">
-        <a class="btn btn-gold" href="#estimate" data-estimate>우리 집 견적 알아보기 →</a>
+        <a class="btn btn-gold" href="https://chaeum-89.github.io/chaeum-89/calculator/" target="_blank" rel="noopener">우리 집 견적 알아보기 →</a>
         <button type="button" class="btn btn-line" data-close>목록으로 돌아가기</button>
       </div>
     </div>
@@ -564,7 +564,7 @@ a,button{touch-action:manipulation}
         </article>
         </div>
       <div class="d-end">
-        <a class="btn btn-gold" href="#estimate" data-estimate>우리 집 견적 알아보기 →</a>
+        <a class="btn btn-gold" href="https://chaeum-89.github.io/chaeum-89/calculator/" target="_blank" rel="noopener">우리 집 견적 알아보기 →</a>
         <button type="button" class="btn btn-line" data-close>목록으로 돌아가기</button>
       </div>
     </div>
@@ -589,7 +589,7 @@ a,button{touch-action:manipulation}
       <div class="gallery-pair"><div class="gallery-phase"><div class="gallery-label">시공 전</div><figure><button type="button" class="photo-open" aria-label="경기도 다산 반도유보라 메이플타운 · 33평 시공 전 사진 22 크게 보기"><img src="images/portfolio-03/22.jpg" alt="경기도 다산 반도유보라 메이플타운 · 33평 시공 전 사진 22" width="1200" height="1600" loading="lazy" decoding="async"><span class="photo-label">확대 보기</span></button></figure></div><div class="gallery-phase"><div class="gallery-label">시공 후</div><figure><button type="button" class="photo-open" aria-label="경기도 다산 반도유보라 메이플타운 · 33평 시공 후 사진 10 크게 보기"><img src="images/portfolio-03/10.jpg" alt="경기도 다산 반도유보라 메이플타운 · 33평 시공 후 사진 10" width="1200" height="1600" loading="lazy" decoding="async"><span class="photo-label">확대 보기</span></button></figure><figure><button type="button" class="photo-open" aria-label="경기도 다산 반도유보라 메이플타운 · 33평 시공 후 사진 11 크게 보기"><img src="images/portfolio-03/11.jpg" alt="경기도 다산 반도유보라 메이플타운 · 33평 시공 후 사진 11" width="1200" height="1600" loading="lazy" decoding="async"><span class="photo-label">확대 보기</span></button></figure></div></div>
       <div class="gallery-pair"><div class="gallery-phase"><div class="gallery-label">시공 전</div><figure><button type="button" class="photo-open" aria-label="경기도 다산 반도유보라 메이플타운 · 33평 시공 전 사진 23 크게 보기"><img src="images/portfolio-03/23.jpg" alt="경기도 다산 반도유보라 메이플타운 · 33평 시공 전 사진 23" width="1200" height="1600" loading="lazy" decoding="async"><span class="photo-label">확대 보기</span></button></figure></div><div class="gallery-phase"><div class="gallery-label">시공 후</div><figure><button type="button" class="photo-open" aria-label="경기도 다산 반도유보라 메이플타운 · 33평 시공 후 사진 12 크게 보기"><img src="images/portfolio-03/12-clean.png" alt="경기도 다산 반도유보라 메이플타운 · 33평 시공 후 사진 12" width="1086" height="1448" loading="lazy" decoding="async"><span class="photo-label">확대 보기</span></button></figure></div></div>
       <div class="d-end">
-        <a class="btn btn-gold" href="#estimate" data-estimate>우리 집 견적 알아보기 →</a>
+        <a class="btn btn-gold" href="https://chaeum-89.github.io/chaeum-89/calculator/" target="_blank" rel="noopener">우리 집 견적 알아보기 →</a>
         <button type="button" class="btn btn-line" data-close>목록으로 돌아가기</button>
       </div>
     </div>
@@ -633,10 +633,6 @@ a,button{touch-action:manipulation}
       large.src=img.src;large.alt=img.alt;
       viewer.querySelector('p').textContent=img.alt;
       viewer.showModal();return;
-    }
-    if(e.target.closest('[data-estimate]')){
-      e.preventDefault();opened=false;history.replaceState(null,'',location.pathname+location.search+'#estimate');sync();
-      var estimate=document.getElementById('estimate');estimate.scrollIntoView();estimate.querySelector('a').focus({preventScroll:true});return;
     }
     var o=e.target.closest('[data-open]');
     if(o){e.preventDefault();last=o;opened=true;location.hash=o.getAttribute('data-open');return}
