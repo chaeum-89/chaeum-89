@@ -272,6 +272,12 @@ a,button{touch-action:manipulation}
 .photo-gallery .photo-open{position:relative;inset:auto;height:auto}
 .photo-gallery img{display:block;width:100%;height:auto}
 @media(max-width:760px){.photo-gallery{gap:32px}.gallery-pair{grid-template-columns:1fr;gap:20px}}
+/* 대표 시공사례와 전체 공사 목록 */
+#works .featured-project{grid-template-columns:minmax(0,1fr);max-width:640px}
+.works-more{margin-top:28px}
+.project-list-head{margin-bottom:36px}
+.project-list-head h2{font-size:clamp(28px,4vw,38px);font-weight:600}
+.project-list-head p{margin-top:12px;color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -356,20 +362,13 @@ a,button{touch-action:manipulation}
   <section id="works" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head"><h2>인테리어 시공사례</h2></div>
-      <div class="pcards">
-        <a class="pcard" href="#p32" data-open="p32">
-          <div class="pc-img"><img src="images/p32-04-after-retouched.jpg" alt="공간 재설계로 완성한 화이트 &amp; 우드 톤의 쾌적한 집 시공 후 거실" width="480" height="600" loading="lazy" decoding="async"></div>
-          <div class="pc-body"><h3>서울 잠실 장미아파트 · 32평</h3><span class="go">사진 보기 →</span></div>
-        </a>
-        <a class="pcard" href="#p28" data-open="p28">
-          <div class="pc-img"><img src="images/p28-02-after.jpg" alt="화이트와 우드로 완성한 따뜻한 아파트 시공 후 거실" width="720" height="567" loading="lazy" decoding="async"></div>
-          <div class="pc-body"><h3>서울 잠실 장미아파트 · 28평</h3><span class="go">사진 보기 →</span></div>
-        </a>
+      <div class="pcards featured-project">
         <a class="pcard" href="#portfolio03" data-open="portfolio03">
           <div class="pc-img"><img src="images/portfolio-03/06.jpg" alt="경기도 다산 반도유보라 메이플타운 · 33평 거실" width="1600" height="1200" loading="lazy" decoding="async"></div>
           <div class="pc-body"><h3>경기도 다산 반도유보라 메이플타운 · 33평</h3><span class="go">사진 보기 →</span></div>
         </a>
       </div>
+      <div class="works-more"><a class="btn btn-line" href="#project-list" data-open="project-list">시공사례 더보기</a></div>
     </div>
   </section>
 
@@ -429,6 +428,33 @@ a,button{touch-action:manipulation}
     </div>
   </section>
 </main>
+
+
+  <div class="detail" id="project-list" role="dialog" aria-modal="true" aria-labelledby="project-list-title" hidden>
+    <div class="d-bar"><div class="wrap d-bar-in">
+      <button type="button" class="d-back" data-close>← 홈페이지</button>
+      <span class="d-title">전체 시공사례</span>
+      <button type="button" class="d-x" data-close aria-label="닫기">×</button>
+    </div></div>
+    <div class="wrap d-body">
+      <div class="project-list-head"><h2 id="project-list-title">전체 시공사례</h2><p>현장을 선택해 시공사진을 확인하세요.</p></div>
+      <div class="pcards">
+        <a class="pcard" href="#portfolio03" data-open="portfolio03">
+          <div class="pc-img"><img src="images/portfolio-03/06.jpg" alt="경기도 다산 반도유보라 메이플타운 · 33평 거실" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <div class="pc-body"><h3>경기도 다산 반도유보라 메이플타운 · 33평</h3><span class="go">사진 보기 →</span></div>
+        </a>
+        <a class="pcard" href="#p32" data-open="p32">
+          <div class="pc-img"><img src="images/p32-04-after-retouched.jpg" alt="공간 재설계로 완성한 화이트 &amp; 우드 톤의 쾌적한 집 시공 후 거실" width="480" height="600" loading="lazy" decoding="async"></div>
+          <div class="pc-body"><h3>서울 잠실 장미아파트 · 32평</h3><span class="go">사진 보기 →</span></div>
+        </a>
+        <a class="pcard" href="#p28" data-open="p28">
+          <div class="pc-img"><img src="images/p28-02-after.jpg" alt="화이트와 우드로 완성한 따뜻한 아파트 시공 후 거실" width="720" height="567" loading="lazy" decoding="async"></div>
+          <div class="pc-body"><h3>서울 잠실 장미아파트 · 28평</h3><span class="go">사진 보기 →</span></div>
+        </a>
+      </div>
+      <div class="d-end"><button type="button" class="btn btn-line" data-close>홈페이지로 돌아가기</button></div>
+    </div>
+  </div>
 
   <div class="detail" id="p32" role="dialog" aria-modal="true" aria-label="잠실 장미아파트 32평" hidden>
     <div class="d-bar"><div class="wrap d-bar-in">
@@ -609,22 +635,24 @@ a,button{touch-action:manipulation}
 
 <script>
 (function(){
-  var ids=['p32','p28','portfolio03'],opened=false,last=null;
+  var ids=['project-list','p32','p28','portfolio03'],activeId=null,returnFocus={};
   var viewer=document.querySelector('.photo-view');
   var backgrounds=document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link');
+  returnFocus['project-list']=document.querySelector('.works-more a');
   var channel=new URLSearchParams(location.search).get('ref');
   if(['kakao','soomgo','naver','sms'].indexOf(channel)>-1){
     document.querySelectorAll('a[href*="/calculator/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('ref',channel);a.href=u.href});
   }
   function cur(){var h=location.hash.slice(1);return ids.indexOf(h)>-1?h:null}
   function sync(){
-    var id=cur();
+    var id=cur(),focus=activeId?returnFocus[activeId]:null;
     ids.forEach(function(x){document.getElementById(x).hidden=(x!==id)});
     document.body.classList.toggle('lock',!!id);
     backgrounds.forEach(function(el){el.inert=!!id});
     if(viewer.open)viewer.close();
-    if(id){var d=document.getElementById(id);d.scrollTop=0;var b=d.querySelector('.d-back');b&&b.focus({preventScroll:true});}
-    else if(last){last.focus({preventScroll:true});}
+    if(id){var d=document.getElementById(id);d.scrollTop=0;var b=focus&&d.contains(focus)?focus:d.querySelector('.d-back');b&&b.focus({preventScroll:true});}
+    else if(focus&&focus.getClientRects().length){focus.focus({preventScroll:true});}
+    activeId=id;
   }
   document.addEventListener('click',function(e){
     var photo=e.target.closest('.photo-open');
@@ -635,12 +663,21 @@ a,button{touch-action:manipulation}
       viewer.showModal();return;
     }
     var o=e.target.closest('[data-open]');
-    if(o){e.preventDefault();last=o;opened=true;location.hash=o.getAttribute('data-open');return}
-    if(e.target.closest('[data-close]')){e.preventDefault();close()}
+    if(o){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();var target=o.getAttribute('data-open');returnFocus[target]=o;history.pushState({chaeumFrom:location.hash},'','#'+target);sync();return}
+    var back=e.target.closest('[data-close]');
+    if(back){
+      e.preventDefault();
+      if(cur()!=='project-list'&&!back.classList.contains('d-x')){toList();return}
+      close();
+    }
   });
+  function toList(){
+    if(history.state&&history.state.chaeumFrom==='#project-list'){history.back()}
+    else{history.replaceState(history.state,'',location.pathname+location.search+'#project-list');sync()}
+  }
   function close(){
-    if(opened){opened=false;history.back()}
-    else{history.replaceState(null,'',location.pathname+location.search);sync()}
+    if(history.state&&typeof history.state.chaeumFrom==='string'){history.back()}
+    else{history.replaceState(null,'',location.pathname+location.search+'#works');sync()}
   }
   document.addEventListener('keydown',function(e){
     if(viewer.open)return;
